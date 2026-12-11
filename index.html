@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE/ONE THRIFT — Katalog Barang Kurasi Stok 1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-flex">
+      <div>
+        <h1>ONE/ONE THRIFT</h1>
+        <p>Katalog Barang Thrifting &amp; Pre-Loved Kurasi (Stok 1 per Item)</p>
+      </div>
+      <div class="stok-info">
+        <span>Tersedia: <strong id="countAvailable">0</strong></span>
+        <span>Sold Out: <strong id="countSold">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-area">
+    <section class="filter-box">
+      <div class="filter-row">
+        <label for="filterStyle">Gaya:</label>
+        <select id="filterStyle">
+          <option value="ALL">Semua Gaya</option>
+          <option value="Y2K">Y2K</option>
+          <option value="Vintage">Vintage</option>
+          <option value="Streetwear">Streetwear</option>
+        </select>
+
+        <label for="filterSize">Ukuran:</label>
+        <select id="filterSize">
+          <option value="ALL">Semua Ukuran</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="Cari nama barang..." />
+        <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+      </div>
+    </section>
+
+    <section id="katalog" class="catalog-grid"></section>
+  </main>
+
+  <div id="checkoutModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Proses Pembayaran (Stok Otomatis Sold Out)</h2>
+        <button type="button" id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+
+      <p class="modal-notice">
+        Status barang ini langsung diubah menjadi <strong>SOLD OUT</strong> saat proses pembayaran dimulai.
+      </p>
+
+      <div id="selectedItemSummary" class="item-summary"></div>
+
+      <form id="paymentForm" class="payment-form">
+        <label for="buyerName">Nama Pembeli</label>
+        <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" required />
+
+        <label for="pilih-zona">Zona Tujuan Pengiriman</label>
+        <select id="pilih-zona"></select>
+
+        <label for="pilih-kurir">Jenis Pengiriman</label>
+        <select id="pilih-kurir"></select>
+
+        <div class="cost-box">
+          <div class="cost-row">
+            <span>Harga Barang</span>
+            <strong id="summaryItemPrice">Rp0</strong>
+          </div>
+          <div class="cost-row">
+            <span>Berat Terhitung</span>
+            <span id="summaryWeight">0 kg</span>
+          </div>
+          <div class="cost-row">
+            <span>Ongkos Kirim</span>
+            <strong id="summaryShipping">Rp0</strong>
+          </div>
+          <div class="cost-row total-row">
+            <span>Total Bayar</span>
+            <strong id="summaryTotal">Rp0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelPayBtn" class="btn-secondary">Batalkan (Buka Kembali Stok)</button>
+          <button type="submit" class="btn-primary">Selesaikan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="katalog.js"></script>
+  <script src="ongkir.js"></script>
+  <script src="filter.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f3ef;
+  color: #1c1c1c;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dcd8ce;
+  padding: 18px 0;
+}
+
+.header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.header p {
+  font-size: 0.88rem;
+  color: #5c5a54;
+}
+
+.stok-info {
+  display: flex;
+  gap: 14px;
+  font-size: 0.9rem;
+  background-color: #f4f3ef;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #dcd8ce;
+}
+
+.main-area {
+  padding: 24px 16px 48px;
+}
+
+.filter-box {
+  background-color: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-row label {
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.filter-row select,
+.filter-row input {
+  padding: 8px 10px;
+  border: 1px solid #c9c4b8;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+
+.filter-row input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Katalog Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.sold-out {
+  opacity: 0.72;
+  background-color: #eeece7;
+}
+
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: #e5e2da;
+}
+
+.card-img-wrap {
+  overflow: hidden;
+}
+
+/* Foto dibuat absolute supaya ukuran kotak selalu 4:5,
+   apa pun ukuran asli fotonya */
+.card-img-wrap img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card.sold-out .card-img-wrap img {
+  filter: grayscale(100%);
+}
+
+/* Kotak pengganti untuk barang yang belum punya foto (dipakai katalog.js) */
+.card-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a8a49a;
+}
+
+.badge-one {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: #1c1c1c;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+.sold-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #b91c1c;
+  border: 2px solid #b91c1c;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 5px 12px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: #66635b;
+  margin-bottom: 6px;
+}
+
+.card-body h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.card-kondisi {
+  font-size: 0.82rem;
+  color: #66635b;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+/* Tombol */
+button {
+  cursor: pointer;
+  font-size: 0.88rem;
+  border-radius: 6px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: #082a9b;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background-color: #061f75;
+}
+
+.btn-secondary {
+  background-color: #f4f3ef;
+  color: #082a9b;
+  border-color: #c9c4b8;
+}
+
+.btn-secondary:hover {
+  background-color: #e7e4dc;
+}
+
+.btn-sold {
+  background-color: #e2dfd7;
+  color: #8a867d;
+  cursor: not-allowed;
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px;
+  background-color: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 8px;
+}
+
+/* Modal Pembayaran */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background-color: #ffffff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  border: 1px solid #dcd8ce;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.modal-head h2 {
+  font-size: 1.15rem;
+}
+
+.close-btn {
+  background: #f4f3ef;
+  border-color: #c9c4b8;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 4px 10px;
+}
+
+.modal-notice {
+  font-size: 0.84rem;
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.item-summary {
+  background-color: #f4f3ef;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-form label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.payment-form input,
+.payment-form select {
+  padding: 8px 10px;
+  border: 1px solid #c9c4b8;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.cost-box {
+  margin-top: 10px;
+  background-color: #f9f8f5;
+  border: 1px solid #dcd8ce;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.total-row {
+  border-top: 1px solid #dcd8ce;
+  padding-top: 8px;
+  margin-top: 4px;
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
